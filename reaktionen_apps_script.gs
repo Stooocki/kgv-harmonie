@@ -165,3 +165,14 @@ function doPost(e) {
 
   return antwort_({ ok: true, comment: { n: name, t: text, d: jetzt.substring(0, 10) } });
 }
+
+/**
+ * Einmalig im Apps-Script-Editor ausführen (Funktion auswählen → "Ausführen"),
+ * damit Google nach allen nötigen Berechtigungen fragt (Tabelle, E-Mail).
+ * Danach unter "Bereitstellen → Bereitstellungen verwalten" eine neue Version bereitstellen.
+ */
+function einmalAutorisieren() {
+  kommentarBlatt_();
+  likesBlatt_();
+  Logger.log('E-Mails heute noch möglich: ' + MailApp.getRemainingDailyQuota());
+}
