@@ -7,7 +7,7 @@
    Solange das Feld leer ist, bleibt die Funktion komplett unsichtbar.
    ═══════════════════════════════════════════════════════════════ */
 (function () {
-  var LIKE_API = '';   // z. B. 'https://script.google.com/macros/s/XXXX/exec'
+  var LIKE_API = 'https://script.google.com/macros/s/AKfycbyyugzqeCSJ3ciWNs8m43szkErUYO-3h77X-RUcsaUKLWtx_qg8YzYTn1qvfU5ZRLk/exec';
 
   var LS_KEY = 'kgv_likes';
   var counts = {};
