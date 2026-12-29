@@ -208,6 +208,7 @@
   © 2026 Kleingartenanlage „Harmonie" e.V. Zwickau
 </footer>
 
+<script src="likes.js"></script>
 <script>
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSuxLH7jbqfmx6fOCAeHOYK3ZiwvNdf9Wa2YkAL9L7Ogos9n_EfStoux3laqVI3ZbSOozez26Aac-ms/pub?output=csv';
 
@@ -301,9 +302,11 @@
               <h3>${item.Titel}</h3>
               <p id="${textId}" class="archiv-text">${item.Inhalt}</p>
               ${isLong ? `<button class="archiv-toggle" onclick="toggleArchivText('${textId}', this)">▼ Mehr lesen</button>` : ''}
+              ${window.KGVLikes ? KGVLikes.html(item) : ''}
             </div>
           </div>`;
       }).join('');
+      if (window.KGVLikes) KGVLikes.init(list);
     })
     .catch(() => {
       document.getElementById('archiv-list').innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:2rem 0;">Archiv konnte nicht geladen werden.</p>';

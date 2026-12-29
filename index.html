@@ -388,6 +388,7 @@
   </div>
 </section>
 
+<script src="likes.js"></script>
 <script>
 (function() {
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSuxLH7jbqfmx6fOCAeHOYK3ZiwvNdf9Wa2YkAL9L7Ogos9n_EfStoux3laqVI3ZbSOozez26Aac-ms/pub?output=csv';
@@ -463,6 +464,7 @@
           <p id="${firstId}" class="${firstLong ? 'news-text-collapsed' : ''}">${first.Inhalt}</p>
           ${firstLong ? `<button class="news-toggle" onclick="toggleNews('${firstId}', this)">▼ Mehr lesen</button>` : ''}
           <div class="news-date">📅 ${first.Datum}</div>
+          ${window.KGVLikes ? KGVLikes.html(first) : ''}
         </div>
       </div>`;
 
@@ -487,6 +489,7 @@
             <h4>${item.Titel}</h4>
             <p id="${itemId}" class="${isLong ? 'news-text-collapsed' : ''}" style="${isLong ? 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;' : ''}">${item.Inhalt}</p>
             ${isLong ? `<button class="news-toggle" onclick="toggleNews('${itemId}', this)">▼ Mehr lesen</button>` : ''}
+            ${window.KGVLikes ? KGVLikes.html(item) : ''}
           </div>
         </div>`;
     });
@@ -516,6 +519,7 @@
     }
 
     container.innerHTML = html;
+    if (window.KGVLikes) KGVLikes.init(container);
 
     // Sicherstellen dass collapsed-Klasse greift
     const newsP = document.getElementById('news-main');
