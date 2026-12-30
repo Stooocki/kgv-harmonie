@@ -26,6 +26,7 @@
     '.like-btn,.cmt-toggle{display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .85rem;font:inherit;font-size:.8rem;font-weight:700;color:var(--green-mid,#3D6B42);background:transparent;border:1.5px solid var(--border,#D4E4D5);border-radius:30px;cursor:pointer;transition:all .2s;}' +
     '.like-btn:hover,.cmt-toggle:hover{border-color:var(--green-mid,#3D6B42);background:rgba(61,107,66,.06);}' +
     '.like-btn.liked,.cmt-toggle.open{background:var(--green-mid,#3D6B42);border-color:var(--green-mid,#3D6B42);color:#fff;}' +
+    '.like-btn .like-count:empty{display:none;}' +
     '.cmt-box{flex-basis:100%;margin-top:.4rem;padding:.9rem 1rem;background:rgba(61,107,66,.05);border:1px solid var(--border,#D4E4D5);border-radius:6px;font-size:.88rem;text-align:left;}' +
     '.cmt-item{padding:.55rem 0;border-bottom:1px solid var(--border,#D4E4D5);}' +
     '.cmt-item:last-of-type{border-bottom:none;}' +
@@ -172,7 +173,8 @@
       bars.forEach(function (bar) {
         var k = bar.getAttribute('data-key');
         var like = el('button', 'like-btn'); like.type = 'button'; like.setAttribute('data-key', k); like.setAttribute('aria-pressed', 'false');
-        like.innerHTML = '👍 <span class="like-label">Gefällt mir</span> <span class="like-count"></span>';
+        like.setAttribute('aria-label', 'Gefällt mir');
+        like.innerHTML = '👍<span class="like-count"></span>';
         like.addEventListener('click', function () { likeKlick(like); });
         bar.appendChild(like); likeAnzeigen(like);
         paare.push([bar, k]);
