@@ -521,15 +521,8 @@
     container.innerHTML = html;
     if (window.KGVLikes) KGVLikes.init(container);
 
-    // Sicherstellen dass collapsed-Klasse greift
-    const newsP = document.getElementById('news-main');
-    if (newsP && newsP.classList.contains('news-text-collapsed')) {
-      newsP.style.display = '-webkit-box';
-      newsP.style.webkitLineClamp = '3';
-      newsP.style.webkitBoxOrient = 'vertical';
-      newsP.style.overflow = 'hidden';
-      newsP.style.maxHeight = '4.8em';
-    }
+    // Haupt-News: so viele Zeilen zeigen, wie die Karte neben den Terminen Platz hat
+    fitMainNews();
 
     // Scroll-Animationen neu triggern
     document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
@@ -766,14 +759,46 @@
     } else {
       p.classList.remove('news-text-expanded');
       p.classList.add('news-text-collapsed');
-      p.style.display = '-webkit-box';
-      p.style.webkitLineClamp = '3';
-      p.style.webkitBoxOrient = 'vertical';
-      p.style.overflow = 'hidden';
-      p.style.maxHeight = '4.8em';
+      if (id === 'news-main') { fitMainNews(); } else { setClamp(p, 2); }
       btn.textContent = '▼ Mehr lesen';
     }
   }
+
+  // Textblock auf n Zeilen kürzen
+  function setClamp(p, n) {
+    p.style.display = '-webkit-box';
+    p.style.webkitLineClamp = String(n);
+    p.style.webkitBoxOrient = 'vertical';
+    p.style.overflow = 'hidden';
+    p.style.maxHeight = 'none';
+  }
+
+  // Große News-Karte: Vorschautext so lang, dass die Karte nicht höher wird als die Spalte daneben
+  function fitMainNews() {
+    const p = document.getElementById('news-main');
+    if (!p || !p.classList.contains('news-text-collapsed')) return;
+    const body = p.closest('.news-card-body');
+    const list = document.querySelector('.news-grid > .event-list');
+    const zweiSpaltig = list && window.innerWidth > 900 && list.children.length;
+    if (!zweiSpaltig) { setClamp(p, window.innerWidth > 900 ? 8 : 3); return; }
+    const last = list.lastElementChild;
+    const ziel = last.getBoundingClientRect().bottom - list.getBoundingClientRect().top;
+    let n = 3;
+    setClamp(p, n);
+    while (n < 20) {
+      setClamp(p, n + 1);
+      const zuHoch = body.offsetHeight + 2 > ziel;
+      const alles = p.scrollHeight <= p.clientHeight + 1;
+      if (zuHoch) { setClamp(p, n); break; }
+      n++;
+      if (alles) break;
+    }
+  }
+  let fitTimer;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitMainNews, 150); });
+  window.addEventListener('load', fitMainNews);
+  document.addEventListener('kgv-reactions-ready', fitMainNews);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMainNews);
 
   // Hamburger Menü
   const hamburger = document.getElementById('hamburger');

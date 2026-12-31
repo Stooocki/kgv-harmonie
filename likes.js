@@ -192,6 +192,7 @@
           });
           bar.insertBefore(toggle, bar.children[1] || null);
         });
+        document.dispatchEvent(new Event('kgv-reactions-ready'));
       });
     }
   };
